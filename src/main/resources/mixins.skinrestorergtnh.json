@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "minVersion": "0.8.5",
+    "package": "autumnvn.skinrestorer.mixins",
+    "refmap": "mixins.skinrestorergtnh.refmap.json",
+    "target": "@env(DEFAULT)",
+    "compatibilityLevel": "JAVA_8",
+    "mixins": [],
+    "client": [
+        "MixinSkinManager"
+    ],
+    "server": [],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

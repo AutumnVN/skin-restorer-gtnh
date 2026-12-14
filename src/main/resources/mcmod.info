@@ -1,0 +1,12 @@
+[
+    {
+        "modid": "${modId}",
+        "name": "${modName}",
+        "description": "Skin restorer for offline-mode servers.",
+        "version": "${modVersion}",
+        "mcversion": "${minecraftVersion}",
+        "authorList": [
+            "AutumnVN"
+        ]
+    }
+]
