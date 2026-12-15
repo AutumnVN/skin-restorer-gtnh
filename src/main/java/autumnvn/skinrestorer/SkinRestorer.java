@@ -7,14 +7,16 @@ import org.apache.logging.log4j.Logger;
 
 import autumnvn.skinrestorer.command.CommandSkin;
 import autumnvn.skinrestorer.network.SkinNetwork;
+import autumnvn.skinrestorer.server.ServerSkins;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
-import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.event.FMLServerStoppingEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 @Mod(
     modid = SkinRestorer.MODID,
@@ -43,6 +45,10 @@ public class SkinRestorer {
         dir = new File(event.getModConfigurationDirectory(), MODID);
         dir.mkdirs();
         SkinNetwork.init();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(ServerSkins.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(ServerSkins.INSTANCE);
         proxy.preInit(event);
     }
 
@@ -53,18 +59,13 @@ public class SkinRestorer {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
+        ServerSkins.INSTANCE.onServerStarted();
         event.registerServerCommand(new CommandSkin());
-        proxy.serverStarting(event);
     }
 
     @Mod.EventHandler
     public void serverStopping(FMLServerStoppingEvent event) {
-        proxy.serverStopping(event);
-    }
-
-    @Mod.EventHandler
-    public void serverStopped(FMLServerStoppedEvent event) {
-        proxy.serverStopped(event);
+        ServerSkins.INSTANCE.onServerStopping();
     }
 
     public static File skinsFile() {
